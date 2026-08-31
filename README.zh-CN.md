@@ -59,6 +59,14 @@ Agent 写出的文档经常包含很多技术事实，却仍然让人难以理�
 npx skills add MerlinSZzz/please-just-say-what-you-mean --skill please-just-say-what-you-mean
 ```
 
+如果需要同时复制到当前项目的 Codex 和 Claude Code skill 目录：
+
+```bash
+npx skills add MerlinSZzz/please-just-say-what-you-mean \
+  --skill please-just-say-what-you-mean \
+  --agent codex claude-code --copy -y
+```
+
 也可以 clone 仓库，然后把 `skills/please-just-say-what-you-mean` 复制到客户端使用的 skills 目录。常见位置包括：
 
 - `~/.agents/skills/please-just-say-what-you-mean/`
@@ -101,6 +109,9 @@ python skills/please-just-say-what-you-mean/scripts/fact_guard.py \
 
 ```bash
 python -m unittest discover -s tests -v
+
+# 已安装 Agent Skills 官方参考校验器时，可额外运行：
+skills-ref validate skills/please-just-say-what-you-mean
 ```
 
 仓库中的评测案例均为合成内容，不包含任何私人项目报告或项目数据。

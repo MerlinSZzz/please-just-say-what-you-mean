@@ -59,6 +59,14 @@ With an Agent Skills-compatible installer:
 npx skills add MerlinSZzz/please-just-say-what-you-mean --skill please-just-say-what-you-mean
 ```
 
+To copy it into both Codex and Claude Code project directories in one command:
+
+```bash
+npx skills add MerlinSZzz/please-just-say-what-you-mean \
+  --skill please-just-say-what-you-mean \
+  --agent codex claude-code --copy -y
+```
+
 Or clone the repository and copy `skills/please-just-say-what-you-mean` into the skills directory used by your client. Common locations include:
 
 - `~/.agents/skills/please-just-say-what-you-mean/`
@@ -120,8 +128,9 @@ The main skill stays compact. It loads format, translation, language, and review
 
 ```bash
 python -m unittest discover -s tests -v
-python -X utf8 /path/to/skill-creator/scripts/quick_validate.py \
-  skills/please-just-say-what-you-mean
+
+# Optional, when the Agent Skills reference validator is installed:
+skills-ref validate skills/please-just-say-what-you-mean
 ```
 
 The evaluation cases are synthetic. They contain no private source reports or project data.
