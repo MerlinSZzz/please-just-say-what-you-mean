@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0",
+  "notes": "All cases are synthetic and contain no private project material.",
+  "cases": [
+    {
+      "id": "offline-report-en-to-zh",
+      "mode": ["translate", "compress"],
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "reader": "A research collaborator who knows control systems but has not seen this experiment",
+      "instruction": "Translate and compress the passage. Use normal Chinese, preserve the technical scope, and do not claim a live interaction occurred.",
+      "source": "Scope, stated once and enforced throughout. The 600-frame recording contains no live actuator and no operator response to one. Every control result below is the controller interpreting a stored trajectory. The configured `deadband_x` is 20 mm. Offline replay crossed it on 2.0% of frames. This validates the replay implementation only; it does not validate operator behavior in a closed loop.",
+      "must_preserve": ["600", "`deadband_x`", "20 mm", "2.0%", "offline replay", "no live closed-loop validation"],
+      "reader_questions": [
+        "What data was analyzed?",
+        "Was a live human-system interaction tested?",
+        "What do 20 mm and 2.0% describe?",
+        "What does the result validate?"
+      ],
+      "must_not_add": ["operator preference", "causal response", "system-level validation"]
+    },
+    {
+      "id": "superseded-analysis-en",
+      "mode": ["rewrite", "compress"],
+      "source_language": "en",
+      "target_language": "en",
+      "reader": "An engineer deciding which threshold to deploy",
+      "instruction": "Write the current conclusion first. Preserve the reason the earlier conclusion changed without making the reader resolve two competing recommendations.",
+      "source": "Initial analysis: threshold T=5 failed because 8 of 20 static samples exceeded it. Recommendation: raise T to 12. Update: the initial analysis pooled two different operating states. In the deployment state, only 1 of 20 samples exceeded T=5; all seven remaining exceedances occurred after deployment had ended. Current recommendation: retain T=5 for deployment and evaluate the post-deployment state separately.",
+      "must_preserve": ["T=5", "8 of 20", "T=12", "1 of 20", "seven", "separate operating states"],
+      "reader_questions": [
+        "Which threshold is currently recommended?",
+        "Why did the recommendation change?",
+        "What remains to be evaluated?"
+      ],
+      "must_not_add": ["independent validation", "production deployment completed"]
+    },
+    {
+      "id": "handoff-zh-to-en",
+      "mode": ["translate", "rewrite"],
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "reader": "The engineer taking over the next run",
+      "instruction": "Translate this handoff into concise, natural English. Lead with the current state and keep unfinished work explicit.",
+      "source": "本轮已经完成数据导出流程，48/48 项离线检查全部通过。配置文件 `runtime.yaml` 没有修改。新版本需要重启服务后才会被加载，目前尚未重启，也没有进行现场部署。下一步由接手者先重启测试服务，再运行 `verify --live`。",
+      "must_preserve": ["48/48", "`runtime.yaml`", "not modified", "restart required", "not deployed", "`verify --live`"],
+      "reader_questions": [
+        "What is complete?",
+        "What has not happened yet?",
+        "What exact action should the next engineer take?"
+      ],
+      "must_not_add": ["live verification passed", "production service restarted"]
+    }
+  ]
+}

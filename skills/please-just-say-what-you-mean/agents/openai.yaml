@@ -1,0 +1,4 @@
+interface:
+  display_name: "Please! Just Say What You Mean"
+  short_description: "Turn dense reports into clear, faithful prose"
+  default_prompt: "Use $please-just-say-what-you-mean to rewrite this report for its intended reader without losing facts or uncertainty."
