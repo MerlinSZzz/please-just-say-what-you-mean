@@ -23,7 +23,7 @@ class PackageTests(unittest.TestCase):
     def test_skill_references_resolve(self) -> None:
         content = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
         links = re.findall(r"\[[^]]+\]\((references/[^)]+)\)", content)
-        self.assertGreaterEqual(len(links), 4)
+        self.assertGreaterEqual(len(links), 5)
         for link in links:
             self.assertTrue((SKILL_ROOT / link).is_file(), link)
 
@@ -34,7 +34,8 @@ class PackageTests(unittest.TestCase):
 
     def test_evaluation_cases_have_hidden_grading_contracts(self) -> None:
         payload = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(payload["cases"]), 3)
+        self.assertEqual(payload["version"], "0.2.0")
+        self.assertGreaterEqual(len(payload["cases"]), 7)
         for case in payload["cases"]:
             for key in (
                 "id",
@@ -49,6 +50,13 @@ class PackageTests(unittest.TestCase):
                 "must_not_add",
             ):
                 self.assertIn(key, case)
+
+    def test_skill_and_evals_versions_match(self) -> None:
+        skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill_version = re.search(r'^\s*version:\s*"([^"]+)"\s*$', skill, re.MULTILINE)
+        self.assertIsNotNone(skill_version)
+        payload = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(skill_version.group(1), payload["version"])
 
     def test_public_files_do_not_contain_private_project_markers(self) -> None:
         forbidden = (

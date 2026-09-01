@@ -4,7 +4,7 @@ description: Create, rewrite, translate, compress, or review reports, handoffs, 
 license: MIT
 metadata:
   author: MerlinSZzz
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Please! Just Say What You Mean
@@ -35,6 +35,7 @@ Use the smallest workflow that fits the request:
 Read supporting material only when it applies:
 
 - For a report, handoff, status update, or decision document, read [document modes](references/document-modes.md).
+- When a long or agent-generated report mixes strong claims, extensive caveats, conflicting versions, or unclear decisions, read [agent-report diagnosis](references/agent-report-diagnosis.md).
 - For translation or compression, read [translation and compression](references/translation-and-compression.md).
 - When the target is English or Chinese, read only the matching section of [language notes](references/language-notes.md).
 - Before delivering a substantial draft or rewrite, read [review rubric](references/review-rubric.md).
@@ -136,6 +137,9 @@ Then perform the reader test from the review rubric. If a reader can repeat the 
 - **Unsupported intention:** movement becomes “the user corrected the system” without evidence of intent.
 - **Audit trail as narrative:** old and new conclusions remain in sequence, forcing the reader to resolve them.
 - **Terminology laundering:** an ordinary idea receives a new technical-sounding name. Use the ordinary term.
+- **Headline confidence, decision avoidance:** local results are called validated or decisive while every option remains “promising.” Calibrate the claim, then state the current disposition and revisit condition.
+- **Proxy escalation:** a convenient metric is renamed as the capability the project ultimately wants. State what the proxy measured and what link remains untested.
+- **Self-certified evidence:** words such as “honest,” “verbatim,” or “not hidden” substitute for an independent reference, counterexample, or stated scope. Show the evidence instead.
 - **Cosmetic humanization:** varied rhythm and friendly wording hide the same missing logic. Repair the logic first.
 - **Overcorrection:** valid terminology, uncertainty, or formality is removed to sound simple. Restore it.
 

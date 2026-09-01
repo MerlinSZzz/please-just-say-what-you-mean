@@ -17,6 +17,8 @@ State explicitly when evidence comes from prerecorded data, simulation, offline 
 
 Put method detail near the result it explains. Move exhaustive provenance, parameter listings, and reproduction commands to an appendix when they interrupt the main argument.
 
+If the report exists to select a method, approve deployment, or allocate more work, end with a current disposition and a revisit condition. `Inconclusive` is acceptable when it names the missing evidence and one bounded test; it should not become permission to keep expanding the method set.
+
 ## Handoff document
 
 Lead with the current state, not the history of how the work unfolded. Include:
@@ -52,11 +54,15 @@ State:
 
 Distinguish a selected option from a scientifically established truth.
 
+Do not preserve every option as “promising.” State what is selected now, what is rejected or frozen for the present decision, and what new evidence would justify reopening it.
+
 ## Review or audit
 
 Separate findings from fixes. Rank issues by the harm they cause to comprehension or correctness, not by how unusual the wording looks. Quote only enough source text to identify the issue.
 
 When the audit trail is itself required, keep it chronological in a dedicated section. The reader-facing explanation should still state the current conclusion directly.
+
+For long agent-generated reports, use [agent-report diagnosis](agent-report-diagnosis.md) to check proxy escalation, evidence-scope jumps, hidden counterevidence, conflicting authoritative versions, and decision avoidance.
 
 ## Format-aware handling
 

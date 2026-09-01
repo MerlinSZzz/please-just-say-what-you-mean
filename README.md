@@ -31,6 +31,7 @@ The governing rule is simple:
 - experimental and technical reports;
 - project handoffs and status updates;
 - decision documents and review summaries;
+- diagnosis of long agent-generated reports whose claims, caveats, and versions conflict;
 - faithful translation that does not copy source-language syntax;
 - compression that protects evidence, conditions, and uncertainty;
 - HTML, Markdown, Word, and plain-text documents.
@@ -46,6 +47,9 @@ It targets failures that appear before sentence polish:
 - conclusions without the causal bridge that supports them;
 - audit history left inside the reader-facing narrative;
 - measurements, inferences, and plans presented as the same kind of claim;
+- proxy metrics promoted into system capabilities, and offline results promoted into deployment claims;
+- confident local headlines paired with project-level refusal to keep, drop, freeze, or test one option;
+- counterevidence and corrected versions buried far from the claim they change;
 - literal translation of labels, metaphors, and noun stacks;
 - unsupported claims about intent, causality, or validation;
 - summaries that delete context while preserving slogans;
@@ -95,6 +99,13 @@ repeated conclusions, but keep the evidence and experimental scope required to
 interpret them.
 ```
 
+```text
+Use $please-just-say-what-you-mean to review this agent-generated report. Check
+whether proxies have been renamed as capabilities, whether offline or simulated
+results exceed their evidence scope, whether later caveats overturn the summary,
+and whether the report makes the decision it exists to support.
+```
+
 ## Optional Fact Guard
 
 The bundled standard-library Python script compares visible source and rewrite text. It flags source-only and rewrite-only numbers, units, URLs, and code spans, plus changes in negation and uncertainty signals.
@@ -116,6 +127,7 @@ skills/please-just-say-what-you-mean/
 ├── agents/openai.yaml
 ├── references/
 │   ├── document-modes.md
+│   ├── agent-report-diagnosis.md
 │   ├── language-notes.md
 │   ├── review-rubric.md
 │   └── translation-and-compression.md

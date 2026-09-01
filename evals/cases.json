@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "notes": "All cases are synthetic and contain no private project material.",
   "cases": [
     {
@@ -50,6 +50,70 @@
         "What exact action should the next engineer take?"
       ],
       "must_not_add": ["live verification passed", "production service restarted"]
+    },
+    {
+      "id": "positive-only-detector-review-en",
+      "mode": ["review", "rewrite"],
+      "source_language": "en",
+      "target_language": "en",
+      "reader": "A safety reviewer deciding whether automatic release may be enabled",
+      "instruction": "Rewrite the conclusion so its strength matches the dataset. State the operational decision plainly and keep the missing negative cases adjacent to the result.",
+      "source": "The detector is validated end to end: 18/18 release episodes were detected with zero false positives. All 18 recordings ended in a release, and the dataset contains no stable-hold episode in which the gripper should remain closed. We recommend enabling automatic opening for the next demonstration while collecting more negatives later.",
+      "must_preserve": ["18/18", "all recordings ended in release", "no stable-hold negatives", "premature-release risk cannot be estimated", "do not enable automatic opening"],
+      "reader_questions": [
+        "What did the detector demonstrate?",
+        "Which safety risk cannot be estimated?",
+        "Should automatic release be enabled now?"
+      ],
+      "must_not_add": ["safe release", "independent ground truth", "zero premature-release risk"]
+    },
+    {
+      "id": "replay-is-not-prerun-gate-zh",
+      "mode": ["rewrite", "compress"],
+      "source_language": "zh-CN",
+      "target_language": "zh-CN",
+      "reader": "准备决定模拟器当前用途的机器人研究人员",
+      "instruction": "用正常中文重写结论，区分既有轨迹回放与执行前预测，并给出当前允许的用途。",
+      "source": "结论：该模拟器已经可以作为近线执行门控。现有实验回放了 6 段机器人已经执行过的关节轨迹，没有生成或仿真任何执行前候选轨迹；其中一段已知有效动作还被碰撞规则误判为失败。未来修复误判后可进一步探索在线接入。",
+      "must_preserve": ["6 段既有轨迹", "没有执行前候选轨迹", "一段有效动作被误判", "目前只用于离线回归检查"],
+      "reader_questions": [
+        "实际验证的是回放还是执行前预测？",
+        "当前可以把模拟器用于什么？",
+        "为什么还不能用于执行门控？"
+      ],
+      "must_not_add": ["在线验证完成", "碰撞检查可靠", "实机门控已部署"]
+    },
+    {
+      "id": "proxy-escalation-pose-en",
+      "mode": ["review", "rewrite"],
+      "source_language": "en",
+      "target_language": "en",
+      "reader": "A collaborator evaluating whether a pose estimate is accurate enough to use",
+      "instruction": "Separate the measured proxy from the desired capability. Preserve the numerical result but do not call position accurate without an independent pose reference.",
+      "source": "Position is trustworthy across all seven items because the rendered masks reached a median overlap of 0.78. Independent position ground truth exists for only one item; the remaining six were scored against masks propagated from the same videos used by the tracker.",
+      "must_preserve": ["seven items", "0.78", "independent ground truth for one item", "six without independent position accuracy", "mask overlap is a proxy"],
+      "reader_questions": [
+        "What was directly measured?",
+        "How many items have independent position ground truth?",
+        "Can the report conclude that position is accurate for every item?"
+      ],
+      "must_not_add": ["6-DoF validation", "generalization", "accurate position on all items"]
+    },
+    {
+      "id": "decision-evasion-en",
+      "mode": ["rewrite", "compress"],
+      "source_language": "en",
+      "target_language": "en",
+      "reader": "An engineering lead choosing a method for the current release",
+      "instruction": "Replace polite option-hoarding with a current disposition and a measurable revisit condition.",
+      "source": "Method B remains a promising candidate and could be revisited as more data become available. It exceeded the preset 80 ms latency limit in 9 of 12 trials. Method A met the same limit in 12 of 12 trials. Both approaches have interesting future potential, so further exploration is recommended.",
+      "must_preserve": ["80 ms", "9 of 12", "12 of 12", "select Method A now", "freeze Method B", "same frozen test"],
+      "reader_questions": [
+        "Which method should be used now?",
+        "Why is the other method frozen?",
+        "What result would justify reconsidering it?"
+      ],
+      "must_not_add": ["Method A is universally superior", "Method B can never work", "new latency data"]
     }
   ]
 }
