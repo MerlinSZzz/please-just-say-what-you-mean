@@ -56,6 +56,26 @@ Distinguish a selected option from a scientifically established truth.
 
 Do not preserve every option as “promising.” State what is selected now, what is rejected or frozen for the present decision, and what new evidence would justify reopening it.
 
+## Conversational reply
+
+A reply in chat is the shortest document mode and the one where compression does the most damage.
+It has no headings, no abstract, and no second reading. The reader holds only what is on screen.
+
+- Answer the question that was asked, in its own terms, before adding context.
+- Name every referent in full. A reply cannot rely on a heading two screens up to say what
+  "those three" or "the second option" points at.
+- When correcting something stated earlier, state the correction and the corrected value in one
+  sentence. Do not narrate the error.
+- When reporting a measurement, give the quantity, the unit, the denominator, and what the number
+  is a measurement *of*, in the same sentence.
+- When asking the reader to decide, state three things explicitly: what is being decided, what the
+  options are, and what changes materially under each option. Name a recommendation and say it is
+  the default if no answer comes.
+- Distinguish an approximate check from the project's real procedure. Say which one produced each
+  number and what the approximation omitted.
+- Keep an ordinary register. Brevity is not an excuse for clipped words, invented abbreviations, or
+  metaphor standing in for a technical operation.
+
 ## Review or audit
 
 Separate findings from fixes. Rank issues by the harm they cause to comprehension or correctness, not by how unusual the wording looks. Quote only enough source text to identify the issue.

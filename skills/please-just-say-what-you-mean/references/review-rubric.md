@@ -28,6 +28,10 @@ A conclusion is not well calibrated when the executive summary uses the stronges
 - Are cause, correlation, interpretation, and recommendation kept distinct?
 - Does the order follow the reader's questions rather than the chronology of the agent's work?
 - Can the reader identify what was done, what was not done, and why that matters?
+- Does every demonstrative, quantifier, and dropped object have a recoverable noun? Read each
+  pronoun and each "those N" aloud and name the referent without looking back; if you cannot, the
+  reader cannot either.
+- Does every number state what it measures, its unit, and its denominator?
 - If the document exists to support a decision, does it state the current disposition and the condition for revisiting it?
 
 ## 4. Reader fit
@@ -45,6 +49,10 @@ A conclusion is not well calibrated when the executive summary uses the stronges
 - Did source-language metaphors or noun stacks survive as awkward calques?
 - Does the document remain appropriately formal rather than becoming artificially chatty?
 - Are cinematic labels and self-ratings replaced by observable facts and literal headings?
+- Were ordinary words truncated into single characters or improvised abbreviations that the target
+  language does not use?
+- Does any request for a decision name the object of the decision, the options, and the material
+  difference between them?
 
 ## 6. Useful compression
 

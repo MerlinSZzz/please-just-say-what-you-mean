@@ -18,6 +18,10 @@ Write for the person who must understand and use the document. Preserve the tech
 - Preserve material numbers, units, names, code identifiers, conditions, negation, uncertainty, and limitations.
 - Keep established scientific and technical terms when they are the precise words. Define them only when the reader needs help.
 - Rewrite one-off metaphors, status labels, and bureaucratic abstractions as concrete actors, actions, evidence, and consequences.
+- Give every demonstrative, quantifier, and elided object a noun the reader can recover without
+  scrolling back. Repeat the noun instead of writing "those three," "it," or "the smaller one."
+  An antecedent that was clear when you wrote the sentence is often several paragraphs away by
+  the time it is read.
 - Remove repetition before removing explanation. Never compress away the causal bridge that makes a conclusion understandable.
 - Match the requested language and register. Do not force conversational language into a formal report.
 - Treat HTML, Markdown, and Word as containers. The same reasoning rules apply to all of them; preserve their functional structure while editing prose.
@@ -31,10 +35,13 @@ Use the smallest workflow that fits the request:
 - **Translate:** recreate the meaning in the target language rather than copying source-language syntax.
 - **Compress:** remove duplication and low-value detail while protecting the reasoning.
 - **Review:** identify concrete failures and propose or apply fixes.
+- **Reply:** answer a person directly in conversation. The same rules apply and referential
+  completeness matters more, because a reply has no headings, no abstract, and no second pass to
+  re-establish what a pronoun points at.
 
 Read supporting material only when it applies:
 
-- For a report, handoff, status update, or decision document, read [document modes](references/document-modes.md).
+- For a report, handoff, status update, decision document, or conversational reply, read [document modes](references/document-modes.md).
 - When a long or agent-generated report mixes strong claims, extensive caveats, conflicting versions, or unclear decisions, read [agent-report diagnosis](references/agent-report-diagnosis.md).
 - For translation or compression, read [translation and compression](references/translation-and-compression.md).
 - When the target is English or Chinese, read only the matching section of [language notes](references/language-notes.md).
@@ -140,6 +147,16 @@ Then perform the reader test from the review rubric. If a reader can repeat the 
 - **Headline confidence, decision avoidance:** local results are called validated or decisive while every option remains “promising.” Calibrate the claim, then state the current disposition and revisit condition.
 - **Proxy escalation:** a convenient metric is renamed as the capability the project ultimately wants. State what the proxy measured and what link remains untested.
 - **Self-certified evidence:** words such as “honest,” “verbatim,” or “not hidden” substitute for an independent reference, counterexample, or stated scope. Show the evidence instead.
+- **Untethered reference:** "those three," "the two documents," "this is smaller than I said."
+  The reader cannot name the referent. Repeat the noun: "those three write-protected report
+  folders." The same applies to a verb whose object has been dropped: "if you want it recomputed,
+  I will recompute" never says what is recomputed.
+- **Precise number, vague verb:** "only 1.4 % will move" attaches an exact quantity to a verb that
+  states neither what changes nor in which direction. Write what changes, from what, to what:
+  "62 of 4445 frames, 1.4 %, change from excluded to counted as valid."
+- **Decision request without an object:** asking someone to choose without naming what is being
+  decided, what the options are, and what differs materially under each option. A reader cannot
+  tell whether the choice concerns code, data, or the scope of an experiment.
 - **Cosmetic humanization:** varied rhythm and friendly wording hide the same missing logic. Repair the logic first.
 - **Overcorrection:** valid terminology, uncertainty, or formality is removed to sound simple. Restore it.
 
